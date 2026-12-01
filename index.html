@@ -214,6 +214,7 @@ table.t{width:100%;border-collapse:collapse;font-size:13px}
 .caret.closed svg{transform:rotate(-90deg)}
 .g-time{position:relative;flex:none}
 .g-months,.g-days{display:flex;height:24px}
+.g-head .g-time{overflow:hidden}
 .g-months div{border-right:1px solid var(--line);font-size:11px;font-weight:700;color:var(--ink2);padding:4px 6px;white-space:nowrap;overflow:hidden}
 .g-days div{border-right:1px solid var(--line2);font-size:10.5px;text-align:center;color:var(--muted);padding-top:4px;flex:none;overflow:hidden;white-space:nowrap}
 .g-days div.we{background:var(--soft2);color:#b0b8c4}
@@ -943,9 +944,15 @@ function pageGantt() {
     const filtering = f.q || f.ctr || f.st;
     if (filtering && !vis.length) return;
     const closed = !!f.collapsed[g.id] && !filtering;
+    // Nhà thầu của nhóm: 1 nhà thầu → hiện tên; nhiều nhà thầu → "Tên +N" (rê chuột xem đủ)
+    const gc = [...new Set(g.tasks.map(t => t.contractor).filter(Boolean))];
+    const gcText = gc.length > 1 ? `${gc[0]} +${gc.length - 1}` : (gc[0] || '');
+    const gAvg = g.tasks.length ? g.tasks.reduce((a, t) => a + t.actual, 0) / g.tasks.length : 0;
     rows += `<div class="g-row grp"><div class="g-left" style="width:${LW}px"><div class="c-name"><button class="caret ${closed ? 'closed' : ''}" data-act="collapse" data-id="${g.id}">${ic('down')}</button><span title="${esc(g.name)}">${esc(g.name)}</span></div>
-      ${narrow ? '' : `<div class="c-ctr"></div><div class="c-d">${g.s != null ? fS(ymdOf(g.s)) : ''}</div><div class="c-d">${g.e != null ? fS(ymdOf(g.e)) : ''}</div>`}<div class="c-p">${g.sched ? pct0(g.actual) : ''}</div></div>
-      <div class="g-time" style="width:${TW}px">${g.s != null ? `<div class="gb sum" style="left:${(g.s - s0) * dw}px;width:${(g.e - g.s + 1) * dw - 2}px"><i style="width:${Math.min(g.actual, 100)}%"></i></div>` : ''}</div></div>`;
+      ${narrow ? '' : `<div class="c-ctr" title="${esc(gc.join(', '))}">${esc(gcText)}</div><div class="c-d">${g.s != null ? fS(ymdOf(g.s)) : '–'}</div><div class="c-d">${g.e != null ? fS(ymdOf(g.e)) : '–'}</div>`}<div class="c-p">${g.sched ? pct0(g.actual) : pct0(gAvg)}</div></div>
+      <div class="g-time" style="width:${TW}px">${g.s != null
+        ? `<div class="gb sum" style="left:${(g.s - s0) * dw}px;width:${(g.e - g.s + 1) * dw - 2}px"><i style="width:${Math.min(g.actual, 100)}%"></i></div>`
+        : `<div class="g-unsched" style="left:${(D.T - s0) * dw + 8}px">Chưa có lịch · ${g.tasks.length} việc${gcText ? ' · ' + esc(gc.join(', ')) : ''}</div>`}</div></div>`;
     nRows++;
     if (closed) return;
     vis.forEach(t => {
