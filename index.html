@@ -266,6 +266,53 @@ input[type=range]{width:100%;accent-color:var(--pri)}
 .spin{width:34px;height:34px;border:3px solid var(--pri-100);border-top-color:var(--pri);border-radius:50%;animation:sp 1s linear infinite;margin:0 auto 12px}
 @keyframes sp{to{transform:rotate(360deg)}}
 
+/* ---------- Xuất báo cáo ---------- */
+.rep{display:flex;flex-direction:column;gap:14px}
+.rep .seg{align-self:flex-start}
+.rep .seg button{padding:8px 18px;font-weight:600}
+.rep-grid{display:grid;grid-template-columns:200px 220px 1fr;gap:14px;align-items:start}
+.rep-grid textarea{resize:vertical;min-height:40px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;cursor:pointer}
+.chk input{width:16px;height:16px;margin-top:2px;accent-color:var(--pri);flex:none}
+.chk b{margin-left:auto;padding-left:10px}
+.rep-note{font-size:12.5px;color:var(--ink2)}
+.rep-btns{display:flex;gap:10px;flex-wrap:wrap}
+.rep-btns .btn{padding:10px 18px;font-size:14px}
+.rep-pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:13px;line-height:1.55;margin:0;max-height:62vh;overflow:auto;background:var(--soft);border:1px solid var(--line2);border-radius:8px;padding:14px;user-select:text}
+.modal:has(.rep-pre){width:min(760px,100%)}
+
+/* ---------- Bản in PDF ---------- */
+#printArea{display:none}
+.pr{font-family:'Be Vietnam Pro',Arial,sans-serif;color:#111;background:#fff;font-size:10.5pt;line-height:1.45}
+.pr-top{display:flex;justify-content:space-between;font-size:8.5pt;color:#555;border-bottom:2px solid #1e5aa8;padding-bottom:6px;margin-bottom:14px}
+.pr h1{font-size:15pt;text-align:center;margin:6px 0 2px;color:#1e5aa8}
+.pr-sub{text-align:center;font-weight:700;margin-bottom:12px}
+.pr-info{width:100%;border-collapse:collapse;margin-bottom:10px}
+.pr-info th{text-align:left;width:170px;font-weight:600;color:#444;padding:3px 8px 3px 0;vertical-align:top}
+.pr-info td{padding:3px 0}
+.pr h2{font-size:11.5pt;margin:16px 0 4px;padding:5px 8px;background:#eaf1fb;border-left:4px solid #1e5aa8;break-after:avoid}
+.pr h2 span{float:right;color:#1e5aa8}
+.pr h3{font-size:10pt;margin:8px 0 4px;color:#333;break-after:avoid}
+.pr p{margin:2px 0 4px}
+.pr-t{width:100%;border-collapse:collapse;font-size:9.5pt}
+.pr-t th,.pr-t td{border:1px solid #cfd6df;padding:3px 6px;text-align:left;vertical-align:top}
+.pr-t th{background:#f3f5f8}
+.pr-t tr{break-inside:avoid}
+.pr-n{text-align:right!important;font-weight:700}
+.pr-late{color:#c92a2a;font-style:normal;font-weight:600;font-size:8.5pt}
+.pr-m{color:#777;font-style:italic}
+.pr ul{margin:4px 0;padding-left:20px}
+.pr-sign{display:flex;justify-content:flex-end;margin-top:22px;text-align:center}
+.pr-sign div{min-width:200px}
+.pr-sign b{display:block;margin-top:46px}
+.pr-foot{margin-top:18px;font-size:8pt;color:#777;border-top:1px solid #ddd;padding-top:4px}
+@media print{
+  @page{size:A4;margin:12mm 13mm 14mm}
+  html,body{background:#fff!important}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block}
+}
+
 /* ---------- CHẾ ĐỘ TỐI ---------- */
 [data-theme=dark]{
   color-scheme:dark;
@@ -299,7 +346,7 @@ input[type=range]{width:100%;accent-color:var(--pri)}
 .theme-fab{position:fixed;top:16px;right:16px;z-index:50}
 
 /* ---------- Responsive ---------- */
-@media (max-width:1200px){.kpis,.ctr-grid{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.chips{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:1200px){.rep-grid{grid-template-columns:1fr 1fr}.rep-wide{grid-column:1/-1}.kpis,.ctr-grid{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.chips{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:900px){
   .side{position:fixed;left:0;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 30px rgba(0,0,0,.15)}
   .side.open{transform:none}
@@ -310,7 +357,7 @@ input[type=range]{width:100%;accent-color:var(--pri)}
   .hero{padding:18px}
   .hero .row{grid-template-columns:1fr}
 }
-@media (max-width:600px){.ctr-grid{grid-template-columns:1fr}.pj-ico,.pj small,.user .role{display:none}.user{padding:3px}.top .pj{flex:1}.top .sp{display:none}.kpis{grid-template-columns:1fr}.chips{grid-template-columns:repeat(2,1fr)}.toolbar .search .inp{width:100%}.toolbar .search{flex:1 1 100%}.fr{grid-template-columns:1fr}.gp{grid-template-columns:1fr 70px}.gp .bar{grid-column:1/3;grid-row:2}}
+@media (max-width:600px){.rep-grid{grid-template-columns:1fr}.ctr-grid{grid-template-columns:1fr}.pj-ico,.pj small,.user .role{display:none}.user{padding:3px}.top .pj{flex:1}.top .sp{display:none}.kpis{grid-template-columns:1fr}.chips{grid-template-columns:repeat(2,1fr)}.toolbar .search .inp{width:100%}.toolbar .search{flex:1 1 100%}.fr{grid-template-columns:1fr}.gp{grid-template-columns:1fr 70px}.gp .bar{grid-column:1/3;grid-row:2}}
 </style>
 </head>
 <body>
@@ -386,6 +433,9 @@ const ICONS = {
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
   down: '<path d="m6 9 6 6 6-6"/>', undo: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
   key: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>', clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  dl: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+  copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  eye: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
   moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
   info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>', go: '<path d="m9 18 6-6-6-6"/>'
@@ -471,6 +521,7 @@ async function load(silent) {
   setSync('busy');
   try {
     const j = await api('getAll');
+    if (j.version !== S.version) S.log = null;
     S.raw = j.data; S.version = j.version; S.me = j.data.me;
     S.D = derive(j.data);
     S.lastSync = nowTime(); setSync('ok');
@@ -658,6 +709,8 @@ function renderApp() {
   const nTaskAlerts = D.alerts.filter(a => a.tab === 'task' && a.lv === 'danger').length;
   const nDocs = D.docs.filter(d => d.state === 'pending' || d.state === 'overdue').length;
   const keepScroll = S.page === 'gantt' && $('.gantt') ? [$('.gantt').scrollLeft, $('.gantt').scrollTop] : null;
+  const ae = document.activeElement, fid = ae && ae.id && ae.closest('#root') ? ae.id : null;
+  const fsel = fid && typeof ae.selectionStart === 'number' ? [ae.selectionStart, ae.selectionEnd] : null;
   $('#root').innerHTML = `
   <div class="app">
     <aside class="side" id="side">
@@ -681,6 +734,7 @@ function renderApp() {
   </div>`;
   setSync(S.syncState);
   afterRender(keepScroll);
+  if (fid) { const n = document.getElementById(fid); if (n) { n.focus(); if (fsel) try { n.setSelectionRange(fsel[0], fsel[1]); } catch (e) {} } }
 }
 
 function renderPage() {
@@ -757,7 +811,9 @@ function pageDashboard() {
   </section>
 
   <section class="card" style="margin-top:22px"><div class="card-h"><h3>Nhân lực theo ngày</h3><span class="sub">Tổng quản lý + công nhân theo báo cáo</span></div>
-    <div class="card-b chart">${laborChart(21)}</div></section>`;
+    <div class="card-b chart">${laborChart(21)}</div></section>
+
+  <section class="card" id="repCard" style="margin-top:22px">${repCard()}</section>`;
 }
 
 const bigPct = x => `${(Math.round((x || 0) * 10) / 10).toLocaleString('vi-VN')}<small>%</small>`;
@@ -1105,6 +1161,259 @@ function userForm(u) {
     (fd, btn) => mutate('saveUser', { isNew, username: fd.get('username').trim().toLowerCase(), fullName: fd.get('fullName'), role: fd.get('role'), status: fd.get('status'), password: fd.get('password') }, isNew ? 'Đã tạo tài khoản' : 'Đã cập nhật tài khoản', btn));
 }
 
+/* ------------------------------ BÁO CÁO NHANH ------------------------------ */
+S.rep = { mode: 'month', date: null, to: 'Anh, Chị', extra: '', auto: true, all: false };
+S.log = null; S.logLoading = false;
+
+/** Kỳ báo cáo theo chế độ Ngày / Tuần (Thứ 2 → CN) / Tháng. R = ngày chốt số liệu. */
+function repPeriod() {
+  const D = S.D, n = dn(S.rep.date || D.today), ymd = ymdOf(n);
+  let ps, pe, label;
+  if (S.rep.mode === 'day') { ps = pe = n; label = 'ngày ' + fD(ymd); }
+  else if (S.rep.mode === 'week') { ps = n - ((dow(n) + 6) % 7); pe = ps + 6; label = `tuần ${fD(ymdOf(ps))} – ${fD(ymdOf(pe))}`; }
+  else {
+    const y = +ymd.slice(0, 4), m = +ymd.slice(5, 7);
+    ps = dn(`${y}-${('0' + m).slice(-2)}-01`);
+    pe = dn(m === 12 ? `${y + 1}-01-01` : `${y}-${('0' + (m + 1)).slice(-2)}-01`) - 1;
+    label = `tháng ${('0' + m).slice(-2)}/${y}`;
+  }
+  return { ps, pe, R: Math.min(pe, D.T), label };
+}
+
+async function ensureLog() {
+  if (S.log) return S.log;
+  const j = await api('getLog');
+  S.log = (j.data || []).filter(l => l.savedDate)
+    .sort((a, b) => (a.savedDate + (a.savedTime || '')).localeCompare(b.savedDate + (b.savedTime || '')) || a._row - b._row);
+  return S.log;
+}
+
+function reportLink() {
+  const cfg = S.D.cfg;
+  if (cfg.report_link) return cfg.report_link;
+  if (IS_GAS) return (S.raw && S.raw.appUrl) || '';
+  return location.origin + location.pathname.replace(/index\.html$/, '');
+}
+
+/** Dựng toàn bộ nội dung báo cáo từ dữ liệu Sheet (không có số liệu nào tự đặt ra). */
+function buildReport() {
+  const D = S.D, P = repPeriod(), R = P.R, Rymd = ymdOf(R), hist = R < D.T;
+  // % thực tế tại ngày R: ngày đã qua → lấy lần lưu gần nhất trong data_tiendo_log
+  const logBy = {};
+  if (hist && S.log) S.log.forEach(l => { const k = norm(l.name) + '|' + norm(l.contractor); (logBy[k] = logBy[k] || []).push(l); });
+  let unknown = 0;
+  const tasks = D.tasks.map(t => {
+    let a = t.actual;
+    if (hist) {
+      const L = logBy[norm(t.name) + '|' + norm(t.contractor)] || [];
+      const before = L.filter(l => l.savedDate <= Rymd);
+      if (before.length) { const l = before[before.length - 1]; a = l.percent != null ? l.percent : (l.status === DONE ? 100 : 0); }
+      else if (L.some(l => l.savedDate > Rymd)) unknown++;
+    }
+    const pl = !t.sched ? 0 : R < t.s ? 0 : R > t.e ? 100 : (R - t.s + 1) / t.dur * 100;
+    return Object.assign({}, t, {
+      a, pl,
+      late: t.sched && t.e < R && a < 100, lateDays: t.sched ? R - t.e : 0,
+      notStarted: t.sched && t.s <= R && t.e >= R && a === 0
+    });
+  });
+  const wavg = (list, f) => {
+    const sc = list.filter(t => t.sched), w = sc.reduce((s, t) => s + t.dur, 0);
+    if (w) return sc.reduce((s, t) => s + t.dur * f(t), 0) / w;
+    return list.length ? list.reduce((s, t) => s + f(t), 0) / list.length : 0;
+  };
+  const schedAll = tasks.filter(t => t.sched);
+  const A = Math.round(wavg(schedAll.length ? schedAll : tasks, t => t.a)), Pl = Math.round(wavg(schedAll, t => t.pl)), gap = A - Pl;
+  const evalText = A >= 100 ? 'Đạt (hoàn thành 100%)'
+    : gap < 0 ? `Chưa đạt (chậm ${-gap}% so với kế hoạch ${Pl}%)`
+    : gap > 0 ? `Đạt (vượt ${gap}% so với kế hoạch ${Pl}%)` : `Đạt (đúng kế hoạch ${Pl}%)`;
+
+  // Trạng thái hồ sơ tại ngày R
+  const docState = d => {
+    const sub = d.submitDate ? d.submitDate <= Rymd : /đã trình/.test(norm(d.submitStatus));
+    const ap = norm(d.approval);
+    const approved = ap === 'đã pd' && (!d.approveDate || d.approveDate <= Rymd);
+    return { content: String(d.content || '').trim(), sub, status: !sub ? '' : approved ? 'đã PD' : ap === 'trả lại' ? 'trả lại' : 'chưa PD', d };
+  };
+
+  // Nhà thầu: theo thứ tự trên sheet tiến độ, thêm nhà thầu chỉ có hồ sơ
+  const names = D.ctrStats.map(c => c.name);
+  D.docs.forEach(d => { if (d.contractor && !names.some(n => norm(n) === norm(d.contractor))) names.push(d.contractor); });
+  const inPeriod = t => {
+    const inP = t.sched && t.s <= P.pe && t.e >= P.ps;
+    const carry = t.a > 0 && t.a < 100 && (!t.sched || t.s <= P.pe);
+    return inP || carry || (S.rep.all && t.a > 0);
+  };
+  const ctrs = names.map(name => {
+    const list = tasks.filter(t => norm(t.contractor) === norm(name));
+    const sc = list.filter(t => t.sched);
+    const docs = D.docs.filter(d => norm(d.contractor) === norm(name)).map(docState);
+    const wbs = [...new Set(list.map(t => t.wbs).filter(Boolean))].join('/') || [...new Set(docs.map(x => x.d.category).filter(Boolean))].join('/');
+    return {
+      name, wbs, docs, items: list.filter(inPeriod),
+      s: sc.length ? Math.min(...sc.map(t => t.s)) : null, e: sc.length ? Math.max(...sc.map(t => t.e)) : null,
+      pct: Math.round(wavg(list, t => t.a)), hasTasks: list.length > 0
+    };
+  });
+
+  // Vướng mắc tự phát hiện
+  const issues = [];
+  tasks.filter(t => t.late).forEach(t => issues.push(`Trễ hạn: ${t.name} (${t.contractor}), đạt ${Math.round(t.a)}%, trễ ${t.lateDays} ngày`));
+  tasks.filter(t => t.notStarted).forEach(t => issues.push(`Chưa khởi công: ${t.name} (${t.contractor}), kế hoạch bắt đầu ${fD(t.start)}`));
+  D.docs.forEach(d => {
+    if (!d.submitDate || d.submitDate > Rymd) return;
+    const st = docState(d).status;
+    if (st !== 'chưa PD') return;
+    const w = R - dn(d.submitDate);
+    if (w > D.docOver) issues.push(`Hồ sơ quá hạn duyệt: ${String(d.content).trim()} (${d.contractor}), đã chờ ${w} ngày`);
+  });
+  const extra = String(S.rep.extra || '').split('\n').map(s => s.replace(/^[-*•\s]+/, '').trim()).filter(Boolean);
+  const problems = [...(S.rep.auto ? issues : []), ...extra];
+
+  const projectName = D.cfg.project_name || (PROJECTS[S.pi] && PROJECTS[S.pi].name) || '';
+  const link = reportLink();
+  const note = !hist ? '% thực tế: số hiện tại trên Google Sheet'
+    : `% thực tế: số đã lưu đến hết ngày ${fD(Rymd)} (theo data_tiendo_log)` + (unknown ? ` · ${unknown} việc chưa có lần lưu trước ngày này nên dùng số hiện tại` : '') + (S.log ? '' : ' · đang tải lịch sử…');
+
+  // ---- Văn bản Zalo (theo mẫu) ----
+  const L = [];
+  L.push(`Kính gửi : ${S.rep.to || 'Anh, Chị'}`);
+  L.push(`QLDA xin gửi báo cáo thi công ${P.label}`);
+  L.push(`* Dự án: ${projectName}`);
+  L.push(`* Tiến độ thi công: Từ ${fD(ymdOf(D.projS))} đến ${fD(ymdOf(D.projE))}`);
+  if (link) L.push(`* Link báo cáo: ${link}`);
+  L.push(`* Tiến độ chung Dự án: ${A}%`);
+  L.push(`* Đánh giá TĐTC chung: ${evalText}`);
+  ctrs.forEach((c, i) => {
+    L.push('');
+    L.push(`${i + 1}. ${c.wbs ? c.wbs + '_ ' : ''}Nhà thầu ${c.name}`);
+    if (c.hasTasks) L.push(`* Tiến độ thi công: ${c.s != null ? fD(ymdOf(c.s)) + ' đến ' + fD(ymdOf(c.e)) : 'chưa có lịch'} : ${c.pct}%`);
+    L.push('* Trình duyệt:');
+    if (c.docs.length) c.docs.forEach(x => L.push(`- ${x.content} : ${x.sub ? 'đã trình, ' + x.status : 'chưa trình'}`));
+    else L.push('- Chưa có hồ sơ');
+    if (c.hasTasks) {
+      L.push(`* Các hm thi công trong ${P.label}`);
+      if (c.items.length) c.items.forEach(t => L.push(`- ${t.name}: ${Math.round(t.a)}%`));
+      else L.push('- Không có hạng mục thi công trong kỳ');
+    }
+  });
+  L.push('');
+  L.push(`${ctrs.length + 1}. Vướng mắc:`);
+  if (problems.length) problems.forEach(x => L.push('- ' + x)); else L.push('- Không có');
+
+  return {
+    P, R, hist, note, projectName, link, A, Pl, evalText, ctrs, issues, problems,
+    text: L.join('\n'),
+    fileName: `Bao_cao_thi_cong_${S.rep.mode === 'day' ? 'ngay' : S.rep.mode === 'week' ? 'tuan' : 'thang'}_${ymdOf(P.ps)}`
+  };
+}
+
+function repCard() {
+  const D = S.D, P = repPeriod(), r = S.rep, hist = P.R < D.T;
+  if (hist && !S.log && !S.logLoading) {
+    S.logLoading = true;
+    ensureLog().then(updRepCard).catch(e => toast(e.message, 'err')).finally(() => { S.logLoading = false; });
+  }
+  const M = buildReport();
+  const dateLabel = r.mode === 'day' ? 'Chọn ngày' : r.mode === 'week' ? 'Chọn 1 ngày trong tuần' : 'Chọn 1 ngày trong tháng';
+  return `
+  <div class="card-h"><div><h3>Xuất báo cáo</h3><div class="sub">Số liệu lấy trực tiếp từ dashboard · chọn ngày đã qua sẽ dùng % đã lưu của ngày đó</div></div></div>
+  <div class="card-b rep">
+    <div class="seg">${[['day', 'Ngày'], ['week', 'Tuần'], ['month', 'Tháng']].map(([k, l]) => `<button type="button" class="${r.mode === k ? 'on' : ''}" data-act="repMode" data-id="${k}">${l}</button>`).join('')}</div>
+    <div class="rep-grid">
+      <div class="fld"><label>${dateLabel}</label><input class="inp" type="date" id="repDate" data-rep="date" value="${r.date || D.today}"></div>
+      <div class="fld"><label>Kính gửi</label><input class="inp" id="repTo" data-rep="to" value="${esc(r.to)}"></div>
+      <div class="fld rep-wide"><label>Vướng mắc thêm (mỗi dòng 1 ý, có thể để trống)</label><textarea class="inp" id="repExtra" data-rep="extra" rows="2" placeholder="VD: Chờ CĐT chốt mẫu đá ốp quầy">${esc(r.extra)}</textarea></div>
+    </div>
+    <label class="chk"><input type="checkbox" data-rep="auto" ${r.auto ? 'checked' : ''}><span>Kèm vướng mắc tự phát hiện: việc trễ hạn, việc chưa khởi công, hồ sơ quá hạn duyệt</span><b>(${M.issues.length})</b></label>
+    <label class="chk"><input type="checkbox" data-rep="all" ${r.all ? 'checked' : ''}><span>Liệt kê tất cả việc đã thi công (kể cả việc đã xong trước kỳ)</span></label>
+    <div class="rep-note">Kỳ báo cáo: <b>${fD(ymdOf(P.ps))} – ${fD(ymdOf(P.pe))}</b>${P.R < P.pe ? ` · số liệu chốt đến ${fD(ymdOf(P.R))}` : ''}</div>
+    <div class="rep-note">${esc(M.note)}</div>
+    <div class="rep-btns">
+      <button class="btn pri" data-act="repPdf">${ic('dl')}Xuất PDF</button>
+      <button class="btn" data-act="repCopy">${ic('copy')}Sao chép văn bản Zalo</button>
+      <button class="btn" data-act="repPreview">${ic('eye')}Xem trước</button>
+    </div>
+  </div>`;
+}
+function updRepCard() { const el = $('#repCard'); if (el) el.innerHTML = repCard(); }
+
+async function repReady() {
+  if (repPeriod().R < S.D.T && !S.log) {
+    try { await ensureLog(); } catch (e) { toast(e.message, 'err'); return null; }
+  }
+  return buildReport();
+}
+
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) { /* iframe có thể chặn clipboard API */ }
+  const ta = document.createElement('textarea');
+  ta.value = t; ta.style.cssText = 'position:fixed;top:-1000px;left:0;opacity:0';
+  document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove(); return ok;
+}
+
+function reportHtml(M) {
+  const D = S.D, now = new Date();
+  const stamp = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + ' ' + now.toLocaleDateString('vi-VN');
+  const row = (k, v) => `<tr><th>${k}</th><td>${v}</td></tr>`;
+  return `<div class="pr">
+    <div class="pr-top"><span><b>CONSTRUCT PRO</b> · Quản lý dự án xây dựng</span><span>Xuất lúc ${esc(stamp)}</span></div>
+    <h1>BÁO CÁO THI CÔNG ${esc(M.P.label.toUpperCase())}</h1>
+    <div class="pr-sub">${esc(M.projectName)}</div>
+    <table class="pr-info">
+      ${row('Kính gửi', esc(S.rep.to || 'Anh, Chị'))}
+      ${row('Dự án', esc(M.projectName))}
+      ${D.cfg.address ? row('Địa chỉ', esc(D.cfg.address)) : ''}
+      ${row('Tiến độ thi công', `Từ ${fD(ymdOf(D.projS))} đến ${fD(ymdOf(D.projE))}`)}
+      ${row('Kỳ báo cáo', `${fD(ymdOf(M.P.ps))} – ${fD(ymdOf(M.P.pe))}`)}
+      ${row('Tiến độ chung dự án', `<b>${M.A}%</b> (kế hoạch ${M.Pl}%)`)}
+      ${row('Đánh giá TĐTC chung', `<b style="color:${M.A < M.Pl ? '#c92a2a' : '#2b8a3e'}">${esc(M.evalText)}</b>`)}
+      ${M.link ? row('Link báo cáo', esc(M.link)) : ''}
+    </table>
+    ${M.ctrs.map((c, i) => `
+      <h2>${i + 1}. ${esc(c.wbs ? c.wbs + '_ ' : '')}Nhà thầu ${esc(c.name)}${c.hasTasks ? ` <span>${c.pct}%</span>` : ''}</h2>
+      ${c.hasTasks ? `<p>Tiến độ thi công: ${c.s != null ? fD(ymdOf(c.s)) + ' đến ' + fD(ymdOf(c.e)) : 'chưa có lịch'}</p>` : ''}
+      <h3>Trình duyệt</h3>
+      ${c.docs.length ? `<table class="pr-t"><tr><th style="width:28px">#</th><th>Hồ sơ</th><th style="width:90px">Trình</th><th style="width:90px">Phê duyệt</th></tr>
+        ${c.docs.map((x, k) => `<tr><td>${k + 1}</td><td>${esc(x.content)}</td><td>${x.sub ? 'Đã trình' : 'Chưa trình'}</td><td>${x.sub ? esc(x.status.charAt(0).toUpperCase() + x.status.slice(1)) : '—'}</td></tr>`).join('')}</table>` : '<p class="pr-m">Chưa có hồ sơ</p>'}
+      ${c.hasTasks ? `<h3>Các hạng mục thi công trong ${esc(M.P.label)}</h3>
+      ${c.items.length ? `<table class="pr-t"><tr><th style="width:28px">#</th><th>Hạng mục</th><th style="width:120px">Kế hoạch</th><th style="width:80px">Hoàn thành</th></tr>
+        ${c.items.map((t, k) => `<tr><td>${k + 1}</td><td>${esc(t.name)}${t.late ? ' <i class="pr-late">trễ ' + t.lateDays + ' ngày</i>' : ''}</td><td>${t.sched ? fS(t.start) + ' – ' + fS(t.end) : 'Chưa có lịch'}</td><td class="pr-n">${Math.round(t.a)}%</td></tr>`).join('')}</table>` : '<p class="pr-m">Không có hạng mục thi công trong kỳ</p>'}` : ''}
+    `).join('')}
+    <h2>${M.ctrs.length + 1}. Vướng mắc</h2>
+    ${M.problems.length ? `<ul>${M.problems.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="pr-m">Không có</p>'}
+    <div class="pr-sign"><div>Người lập<br><b>${esc(S.me.fullName)}</b></div></div>
+    <div class="pr-foot">${esc(M.note)}</div>
+  </div>`;
+}
+
+function printReport(M) {
+  let el = $('#printArea');
+  if (!el) { el = document.createElement('div'); el.id = 'printArea'; document.body.appendChild(el); }
+  el.innerHTML = reportHtml(M);
+  const old = document.title;
+  document.title = M.fileName;                       // tên file gợi ý khi "Lưu dưới dạng PDF"
+  const restore = () => { document.title = old; window.removeEventListener('afterprint', restore); };
+  window.addEventListener('afterprint', restore);
+  setTimeout(() => window.print(), 60);
+}
+
+// Ô nhập của khối báo cáo: chỉ cập nhật khối báo cáo, không vẽ lại cả trang
+document.addEventListener('input', e => {
+  const el = e.target.closest('[data-rep]'); if (!el || el.type === 'checkbox' || el.type === 'date') return;
+  S.rep[el.dataset.rep] = el.value;
+});
+document.addEventListener('change', e => {
+  const el = e.target.closest('[data-rep]'); if (!el) return;
+  const k = el.dataset.rep;
+  if (el.type === 'checkbox') S.rep[k] = el.checked;
+  else if (k === 'date') S.rep.date = el.value || null;
+  else { S.rep[k] = el.value; return; }
+  updRepCard();
+});
+
 /* ------------------------------ Modal ------------------------------ */
 function modal(title, body, onSubmit, submitLabel) {
   closeModal();
@@ -1133,6 +1442,20 @@ function confirmBox(text, onYes, label = 'Xóa') {
 /* ------------------------------ Sự kiện ------------------------------ */
 const ACT = {
   nav: d => go(d.id),
+  repMode: d => { S.rep.mode = d.id; updRepCard(); },
+  repPreview: async () => {
+    const M = await repReady(); if (!M) return;
+    modal('Xem trước báo cáo – ' + M.P.label, `<pre class="rep-pre">${esc(M.text)}</pre>`,
+      async () => { const ok = await copyText(M.text); toast(ok ? 'Đã sao chép – dán vào Zalo để gửi' : 'Trình duyệt chặn sao chép: hãy bôi đen nội dung rồi Ctrl+C', ok ? 'ok' : 'err'); return ok; },
+      'Sao chép văn bản Zalo');
+  },
+  repCopy: async () => {
+    const M = await repReady(); if (!M) return;
+    const ok = await copyText(M.text);
+    if (ok) toast('Đã sao chép báo cáo – dán vào Zalo để gửi', 'ok');
+    else ACT.repPreview();
+  },
+  repPdf: async () => { const M = await repReady(); if (M) printReport(M); },
   menu: () => $('#side').classList.toggle('open'),
   theme: () => setTheme(isDark() ? 'light' : 'dark', true),
   refresh: () => load(true).then(() => { if (S.syncState === 'ok') toast('Đã đồng bộ với Google Sheet', 'ok'); }),
